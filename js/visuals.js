@@ -7,7 +7,7 @@ export function patternStudy(){
 
 export function riskDial(score){
   const value=Math.max(0,Math.min(100,Number(score)||0));
-  return `<div class="risk-dial"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="dial-track" cx="40" cy="40" r="33"/><circle class="dial-value" cx="40" cy="40" r="33" pathLength="100" stroke-dasharray="${value} 100"/></svg><strong>${e(value)}<small>/ 100</small></strong></div><span class="risk-dial-caption">DEMO RISK</span>`;
+  return `<div class="risk-dial risk-${value>=85?'critical':value>=70?'high':'medium'}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="dial-track" cx="40" cy="40" r="33"/><circle class="dial-value" cx="40" cy="40" r="33" pathLength="100" stroke-dasharray="${value} 100"/></svg><strong>${e(value)}<small>/ 100</small></strong></div><span class="risk-dial-caption">DEMO RISK</span>`;
 }
 
 export function initials(name){return String(name).split(/\s+/).slice(0,2).map(word=>word[0]||'').join('').toUpperCase();}

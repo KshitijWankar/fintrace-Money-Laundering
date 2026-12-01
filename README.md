@@ -73,7 +73,7 @@ The example matrix is TP=4,620, FP=355, TN=44,645, FN=380. Precision, recall, F1
 
 ## Development and checks
 
-The frontend uses native HTML/CSS and JavaScript modules; no build step, CDN, or React dependency is required. Backend storage uses Python's built-in SQLite module.
+The frontend uses native HTML/CSS and JavaScript modules; no build step, CDN, or React dependency is required. The Research Edition design uses warm ivory surfaces, forest-green navigation, editorial serif headings, a custom SVG trace mark, and a labeled network study. Fonts use local system stacks, so the UI also works offline. Backend storage uses Python's built-in SQLite module.
 
 ```powershell
 python -m pip install -r backend/requirements-dev.txt
@@ -88,7 +88,10 @@ Source layout:
 ```text
 index.html                 Accessible application shell
 css/styles.css             Responsive light/dark design system
+css/identity.css           Research Edition visual identity and responsive layouts
 js/app.js                  Navigation, queue, and investigation workspace
+js/overview.js             Editorial overview and prioritized case ledger
+js/visuals.js              Custom network illustration and risk dials
 js/data.js                 API client and explicit standalone persistence
 js/reports.js              Draft, validation, and reviewer workflow
 js/network.js              SVG graph and transfer inspection

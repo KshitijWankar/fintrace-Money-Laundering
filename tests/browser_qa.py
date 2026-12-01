@@ -169,6 +169,7 @@ def exercise(url, mode):
         browser.click("#themeToggle")
         assert browser.js("document.documentElement.dataset.theme==='dark'")
         browser.js("document.querySelector('#notifications').replaceChildren()")
+        browser.wait("document.getAnimations().every(animation=>animation.playState!=='running')")
         browser.screenshot(mode + "-dark.png")
         browser.click("#themeToggle")
         browser.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
