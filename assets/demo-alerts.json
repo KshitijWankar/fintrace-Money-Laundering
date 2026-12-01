@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ALT-2026-9042",
+    "account": "ACC-84920",
+    "customer": "Apex Logistics Global Pvt Ltd",
+    "typology": "Structuring & Mule Layering",
+    "amount": "$98,500.00",
+    "amount_numeric": 98500.0,
+    "score": 94,
+    "severity": "critical",
+    "status": "OPEN",
+    "flags": [
+      "Smurfing Influx",
+      "Threshold Evasion (<$10k)",
+      "Rapid Mule Fan-Out"
+    ],
+    "txCount": 12,
+    "counterparties": 12,
+    "kycLevel": "Tier 2 (High Risk Industry)",
+    "owner": "A. Mehta",
+    "due_minutes": 42,
+    "age_hours": 0.5
+  },
+  {
+    "id": "ALT-2026-9041",
+    "account": "ACC-77312",
+    "customer": "Vikramaditya Enterprises",
+    "typology": "Circular Layering Loop",
+    "amount": "$240,000.00",
+    "amount_numeric": 240000.0,
+    "score": 91,
+    "severity": "critical",
+    "status": "INVESTIGATING",
+    "flags": [
+      "Closed Cycle (Hop=4)",
+      "Rapid Round-Trip",
+      "Intermediary Fee Sinks"
+    ],
+    "txCount": 4,
+    "counterparties": 4,
+    "kycLevel": "Tier 3 (Export / Import)",
+    "owner": "R. Iyer",
+    "due_minutes": 75,
+    "age_hours": 1
+  },
+  {
+    "id": "ALT-2026-9040",
+    "account": "ACC-61094",
+    "customer": "Pacific Zenith Capital",
+    "typology": "High-Velocity Dormancy Break",
+    "amount": "$74,200.00",
+    "amount_numeric": 74200.0,
+    "score": 86,
+    "severity": "critical",
+    "status": "ESCALATED",
+    "flags": [
+      "Dormant >180 Days",
+      "Sudden Burst (8 tx/hr)",
+      "Offshore Routing"
+    ],
+    "txCount": 8,
+    "counterparties": 6,
+    "kycLevel": "Tier 1 (Shell Suspect)",
+    "owner": "S. Kapoor",
+    "due_minutes": 130,
+    "age_hours": 3
+  },
+  {
+    "id": "ALT-2026-9039",
+    "account": "ACC-55219",
+    "customer": "Sunil R. Deshmukh",
+    "typology": "Smurfing / Cash Influx",
+    "amount": "$29,400.00",
+    "amount_numeric": 29400.0,
+    "score": 79,
+    "severity": "high",
+    "status": "OPEN",
+    "flags": [
+      "3 Deposits under $10k",
+      "Immediate Third-Party Transfer"
+    ],
+    "txCount": 3,
+    "counterparties": 1,
+    "kycLevel": "Tier 2 (Individual)",
+    "owner": null,
+    "due_minutes": 265,
+    "age_hours": 5
+  },
+  {
+    "id": "ALT-2026-9038",
+    "account": "ACC-44910",
+    "customer": "OmniTrade FinTech Ltd",
+    "typology": "Mule Aggregator Ring",
+    "amount": "$165,000.00",
+    "amount_numeric": 165000.0,
+    "score": 76,
+    "severity": "high",
+    "status": "REVIEW",
+    "flags": [
+      "High In-Degree Centrality",
+      "Disproportionate Turnover"
+    ],
+    "txCount": 19,
+    "counterparties": 16,
+    "kycLevel": "Tier 2 (Corporate)",
+    "owner": "P. Desai",
+    "due_minutes": 370,
+    "age_hours": 8
+  },
+  {
+    "id": "ALT-2026-9037",
+    "account": "ACC-38291",
+    "customer": "Priya K. Sharma",
+    "typology": "Velocity Anomaly",
+    "amount": "$14,500.00",
+    "amount_numeric": 14500.0,
+    "score": 58,
+    "severity": "medium",
+    "status": "OPEN",
+    "flags": [
+      "Amount 3.5x Customer Median",
+      "New Counterparty Country"
+    ],
+    "txCount": 2,
+    "counterparties": 2,
+    "kycLevel": "Tier 3 (Salaried)",
+    "owner": null,
+    "due_minutes": 520,
+    "age_hours": 26
+  },
+  {
+    "id": "ALT-2026-9036",
+    "account": "ACC-29104",
+    "customer": "GreenValley Agro Traders",
+    "typology": "Geographic Deviation",
+    "amount": "$22,000.00",
+    "amount_numeric": 22000.0,
+    "score": 52,
+    "severity": "medium",
+    "status": "CLOSED_FP",
+    "flags": [
+      "Cross-Border Payment",
+      "Seasonal Agricultural Influx"
+    ],
+    "txCount": 1,
+    "counterparties": 1,
+    "kycLevel": "Tier 3 (Verified SME)",
+    "owner": "A. Mehta",
+    "due_minutes": 1440,
+    "age_hours": 30
+  }
+]
