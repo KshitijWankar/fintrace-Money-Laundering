@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+runtime/
+.pytest_cache/
+.env
+node_modules/
+test-results/

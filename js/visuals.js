@@ -1,0 +1,13 @@
+import {escape as e} from './ui.js';
+
+// A deliberately labeled pattern illustration, independent of any customer's evidence.
+export function patternStudy(){
+  return `<figure class="pattern-study"><div class="study-caption"><span><i></i> PATTERN STUDY / 001</span><span>FAN-IN → FAN-OUT</span></div><svg viewBox="0 0 560 240" role="img" aria-label="Synthetic pattern illustration: several source accounts converge at a collector and branch to destinations"><defs><pattern id="studyGrid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#789285" opacity=".35"/></pattern><marker id="studyArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="#bace92" stroke-width="1.5"/></marker></defs><rect width="560" height="240" fill="url(#studyGrid)"/><circle class="study-orbit" cx="296" cy="120" r="74"/><circle class="study-orbit" cx="296" cy="120" r="102"/>${[42,94,146,198].map((y,i)=>`<path class="study-link" d="M120 ${y}C205 ${y} 211 120 269 120" marker-end="url(#studyArrow)"/><rect class="study-source" x="42" y="${y-16}" width="78" height="32" rx="3"/><circle class="study-source-dot" cx="56" cy="${y}" r="3"/><text class="study-label" x="67" y="${y+4}">ACC / 0${i+1}</text>`).join('')}<path class="study-link" d="M323 120C377 120 373 62 433 62M323 120C377 120 373 178 433 178" marker-end="url(#studyArrow)"/><circle class="study-core-halo" cx="296" cy="120" r="39"/><circle class="study-core" cx="296" cy="120" r="27"/><path class="study-core-icon" d="M284 129V111h23M284 120h17l6 9"/><circle class="study-particle" cx="210" cy="102" r="3"/><circle class="study-particle" cx="381" cy="157" r="3"/><rect class="study-source" x="433" y="46" width="88" height="32" rx="3"/><rect class="study-source" x="433" y="162" width="88" height="32" rx="3"/><text class="study-label" x="447" y="66">EXIT / 01</text><text class="study-label" x="447" y="182">EXIT / 02</text><text class="study-core-label" x="296" y="174" text-anchor="middle">COLLECTOR</text></svg><figcaption><span>Multiple accounts. One connected picture.</span><span class="study-demo">ILLUSTRATIVE</span></figcaption></figure>`;
+}
+
+export function riskDial(score){
+  const value=Math.max(0,Math.min(100,Number(score)||0));
+  return `<div class="risk-dial"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="dial-track" cx="40" cy="40" r="33"/><circle class="dial-value" cx="40" cy="40" r="33" pathLength="100" stroke-dasharray="${value} 100"/></svg><strong>${e(value)}<small>/ 100</small></strong></div><span class="risk-dial-caption">DEMO RISK</span>`;
+}
+
+export function initials(name){return String(name).split(/\s+/).slice(0,2).map(word=>word[0]||'').join('').toUpperCase();}

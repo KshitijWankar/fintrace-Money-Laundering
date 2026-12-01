@@ -145,11 +145,17 @@ class FinTraceGraphService:
 
     def detect_communities(self, preset_name: str = "circular") -> Dict[str, Any]:
         preset = self.get_preset(preset_name)
-        # Partition based on predefined Louvain communities
-        partition = {n["id"]: n.get("community", 1) for n in preset["nodes"]}
+        G = nx.Graph()
+        G.add_nodes_from(n["id"] for n in preset["nodes"])
+        for edge in preset["edges"]:
+            source, target = edge["source"], edge["target"]
+            weight = G.get_edge_data(source, target, {}).get("weight", 0) + edge["amountVal"]
+            G.add_edge(source, target, weight=weight)
+        groups = nx.community.louvain_communities(G, seed=42, weight="weight")
+        partition = {node: i for i, group in enumerate(groups) for node in group}
         return {
             "communities_count": len(set(partition.values())),
-            "modularity_score": 0.74,
+            "modularity_score": round(nx.community.modularity(G, groups, weight="weight"), 4),
             "partition": partition,
             "algorithm": "Louvain Modularity Partitioning"
         }
