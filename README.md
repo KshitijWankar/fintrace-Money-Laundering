@@ -4,16 +4,36 @@ An academic financial transaction monitoring prototype from the Department of In
 
 **All customers, transactions, risk scores, and submission outcomes are demonstrations. No trained ML model, core banking service, identity provider, or regulatory gateway is connected.**
 
-## Run the workspace
+## Run in Visual Studio Code
 
-Python 3.11+ is required for the backend. From this folder:
+Install Python 3.11 or newer. Docker and Node.js are not required for this local setup.
+
+1. In VS Code, choose **File → Open Folder** and open this project folder.
+2. Choose **Terminal → New Terminal**. Run these commands in the PowerShell terminal:
 
 ```powershell
+cd "D:\fintech ai anti money laundering"
 python -m pip install -r backend/requirements.txt
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8765
 ```
 
-Open http://127.0.0.1:8000. API documentation is at http://127.0.0.1:8000/docs.
+3. Wait for **Application startup complete**, then open **http://127.0.0.1:8765** in your browser. API documentation is at http://127.0.0.1:8765/docs.
+4. Keep the terminal open while using FinTrace. Press **Ctrl+C** to stop the server. To start it again, rerun the last command; dependency installation is needed only on initial setup or when requirements change.
+
+Use the actual project path if you saved the folder elsewhere. Serve the frontend from the same address as the backend; VS Code Live Server is unnecessary.
+
+### Startup troubleshooting
+
+| Message or symptom | What to do |
+| --- | --- |
+| Browser says it cannot reach the page | Check that the terminal shows the server running and has no startup error. Use the exact host and port shown there, including `http://`. |
+| `WinError 10013` while binding to port 8000 | Windows denied access to that port. The commands above use 8765. If another port is also denied, choose another available port and update the browser address to match. |
+| `WinError 10048` / address already in use | Another process is using the port. Use a different available port, such as `--port 8766`, and open `http://127.0.0.1:8766`. |
+| `No module named uvicorn`, `fastapi`, or another backend dependency | Run `python -m pip install -r backend/requirements.txt` using the same Python interpreter as the server command. |
+| `python` is not recognized | Install Python with its PATH option enabled, then open a new terminal. If the Windows Python launcher is installed, use `py` in place of `python` in both commands. |
+| `No module named backend` | Run the command from the project root, where `backend/` and `index.html` are located. |
+
+If startup still fails, copy the complete terminal error. Docker is not needed to resolve these local Python startup errors.
 
 The backend creates `runtime/fintrace.sqlite3` on first startup. Cases, notes, assignments, report versions, simulated holds, and activity history survive restarts. Initial data comes from `assets/demo-alerts.json`; restarting does not reset existing records. Set `FINTRACE_DB` to use a different database path.
 
@@ -38,6 +58,74 @@ Report saves reject stale versions with HTTP 409 instead of overwriting another 
 
 The report editor warns before navigation discards unsaved narrative edits. Notes require an explicit save. The `/` keyboard shortcut focuses workspace search. Native dialogs support Escape and keyboard focus. Navigation collapses on mobile, and light/dark themes are available.
 
+## Screenshots and page walkthrough
+
+Screenshots below show the running Research Edition with synthetic demo data. They cover every application page and every investigation tab. All links assume the server is running on port 8765. The captures use a separate database, so regenerating them does not change your workspace records.
+
+### 1. Overview
+
+[Open Overview](http://127.0.0.1:8765/#/overview). Start here to see workspace totals, risk indicators, and priority cases. The case ledger provides entry points into investigations; displayed scores come from demo fixtures.
+
+![Overview with workspace totals and priority cases](docs/screenshots/01-overview.png)
+
+### 2. Alert queue
+
+[Open Alert queue](http://127.0.0.1:8765/#/alerts). Search customers, filter alerts, sort the table, and select a case to read its summary, evidence, or activity. Use **Open investigation** for the full case workspace. KPI totals describe the whole workspace, while table rows reflect the current filters.
+
+![Alert queue with filters, sortable records, and selected case](docs/screenshots/02-alert-queue.png)
+
+### 3. Investigations
+
+[Open Investigations](http://127.0.0.1:8765/#/investigations). This page opens the selected case's dossier; on startup the workspace selects an available case automatically. Choose another case through the alert queue. A fallback selection list is shown if no case is selected.
+
+![Investigations page showing the initially selected case](docs/screenshots/03-investigations.png)
+
+The case dossier provides assignment, investigation, escalation, closure, and report preparation controls. Actions are recorded in activity history; simulated holds require a reviewer. The five tabs explain different parts of the same case:
+
+**Summary:** customer context, risk indicators, ownership, and investigator notes. Save notes explicitly; **Prepare report** opens the report for this case.
+
+![Investigation summary and case actions](docs/screenshots/04-investigation-summary.png)
+
+**Transactions:** transaction count and aggregate value from the fixture. Individual transfers are not available for this case and are not reconstructed.
+
+![Investigation transaction aggregates](docs/screenshots/05-investigation-transactions.png)
+
+**Network:** explains the case-specific graph limitation and links to the independent synthetic presets in Network explorer.
+
+![Investigation network tab and explorer link](docs/screenshots/06-investigation-network.png)
+
+**Evidence:** displays the synthetic source indicators supporting review of the selected case.
+
+![Investigation evidence indicators](docs/screenshots/07-investigation-evidence.png)
+
+**Activity:** displays the case's recorded actions and notes. A fresh case can have an empty activity history until an action is saved.
+
+![Investigation activity history](docs/screenshots/08-investigation-activity.png)
+
+### 4. Network explorer
+
+[Open Network explorer](http://127.0.0.1:8765/#/graph). Explore synthetic transfer presets, select accounts, inspect transfer details, and apply time or amount filters. The transfer table provides an alternative to the visual graph. With the backend running, NetworkX computes cycles, communities, and centrality for the presets.
+
+![Network explorer with synthetic accounts and transfers](docs/screenshots/09-network-explorer.png)
+
+### 5. Reports
+
+[Open an example report](http://127.0.0.1:8765/#/reports/ALT-2026-9041). Reports belong to a selected case. Generate a template, review the narrative against the source indicators, save it, and run content checks. A reviewer can approve the validated version and record a demo submission. JSON export and print/save PDF use the saved draft. These checks do not certify regulatory compliance or transmit a filing.
+
+![Report editor with a saved case narrative and reviewer controls](docs/screenshots/10-reports.png)
+
+### 6. Demo Lab
+
+[Open Demo Lab](http://127.0.0.1:8765/#/lab). Change the input fields to calculate an illustrative score and see its handwritten contributions. Inspect implementation details, export example metric arithmetic, or inject a synthetic pattern to practice triage. Injecting a pattern adds a saved demo alert. The scoring illustration is not trained model inference or SHAP.
+
+![Demo Lab with what-if contributions, example metrics, and pattern simulator](docs/screenshots/11-demo-lab.png)
+
+### 7. Administration
+
+[Open Administration](http://127.0.0.1:8765/#/settings). Inspect implemented, simulated, and planned capabilities; check storage and access status; change the demo identity; or open the original proposal. This page is the quickest way to distinguish working prototype features from the research plan.
+
+![Administration capability register and access settings](docs/screenshots/12-administration.png)
+
 ## Access configuration
 
 The default identity is an openly accessible **demo analyst**. The profile control can select a demo reviewer. Before sharing the backend, configure strong passwords for each enabled role:
@@ -45,12 +133,12 @@ The default identity is an openly accessible **demo analyst**. The profile contr
 ```powershell
 $env:FINTRACE_ANALYST_PASSWORD = '<choose a strong analyst password>'
 $env:FINTRACE_REVIEWER_PASSWORD = '<choose a different strong reviewer password>'
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8765
 ```
 
 If either password is configured, any role without a configured password is disabled. Successful login issues an opaque bearer session lasting eight hours. Case/report mutations require a session; reviewer approval, simulated submissions, and simulated holds require the reviewer role. Synthetic demo reads remain public. Restart with a fresh database to revoke all stored sessions, or delete expired sessions through your database administration process. This is a local prototype access model, not production SSO or individual employee identity management.
 
-`FINTRACE_ORIGINS` accepts comma-separated allowed web origins. The default allows local ports 8000 and 3000 only. Keep the server on loopback for local use. Real deployment would need HTTPS, individual identities, credential management, rate limiting, retention, backups, and deployment review.
+`FINTRACE_ORIGINS` accepts comma-separated allowed web origins for cross-origin requests. The backend defaults list local ports 8000 and 3000. The recommended setup serves the UI and API together on port 8765 and uses same-origin requests, so no CORS configuration is needed. If hosting the frontend on a separate origin, explicitly allow that frontend origin. Keep the server on loopback for local use. Real deployment would need HTTPS, individual identities, credential management, rate limiting, retention, backups, and deployment review.
 
 ## Capability register
 
@@ -82,6 +170,14 @@ python tests/browser_qa.py
 ```
 
 Browser checks use an installed Chrome browser and the DevTools protocol. Set `FINTRACE_CHROME` to a different Chrome/Chromium executable if needed. They launch isolated localhost servers and temporary browser profiles, exercise both server and standalone modes, and save screenshots under `runtime/browser-qa/`. That directory is ignored by Git. The API tests use isolated temporary databases.
+
+To refresh the README's 12 full-page screenshots using the same Chrome tooling:
+
+```powershell
+python scripts/capture_readme.py
+```
+
+This starts a temporary backend on an automatically selected port with a separate temporary SQLite database, captures every page and investigation tab, then stops its backend and browser. Images are saved in `docs/screenshots/`, which is included in the repository. No existing server needs to be stopped.
 
 Source layout:
 
